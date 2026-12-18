@@ -1,0 +1,109 @@
+:root{
+  --bg:#EEF2F6; --surface:#FFFFFF; --ink:#14213D; --muted:#5B6678;
+  --line:#D5DDE8; --accent:#0F8B8D; --accent-ink:#FFFFFF; --error:#C0392B;
+}
+[data-theme="dark"]{
+  --bg:#0E1626; --surface:#162238; --ink:#E8EEF7; --muted:#9AA7BC;
+  --line:#26354F; --accent:#3FC1C3; --accent-ink:#0E1626; --error:#FF8A7A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"IBM Plex Sans Thai","Sarabun",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.75;font-size:17px;
+}
+h1,h2,h3{font-family:"Prompt","IBM Plex Sans Thai",sans-serif;line-height:1.3;font-weight:600}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.layout{display:grid;grid-template-columns:320px 1fr;min-height:100vh}
+
+/* Sidebar */
+.sidebar{
+  position:sticky;top:0;height:100vh;padding:48px 32px;
+  background:var(--ink);color:#EAF0F8;display:flex;flex-direction:column;gap:24px;
+}
+[data-theme="dark"] .sidebar{background:#0A111E;border-right:1px solid var(--line)}
+.avatar{
+  width:120px;height:120px;border-radius:50%;
+  background:var(--accent);color:var(--accent-ink);
+  display:grid;place-items:center;font:600 44px "Prompt",sans-serif;
+}
+.sidebar h1{font-size:1.6rem}
+.sidebar .role{color:#A9B6CB;font-size:.95rem}
+.nav{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.nav a{
+  color:#C9D4E5;text-decoration:none;padding:8px 12px;border-radius:8px;
+  border-left:3px solid transparent;
+}
+.nav a:hover{background:rgba(255,255,255,.07)}
+.nav a.active{border-left-color:var(--accent);color:#fff;background:rgba(255,255,255,.08)}
+.theme-btn{
+  margin-top:auto;background:transparent;color:#EAF0F8;border:1px solid #4A5A78;
+  padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit;
+}
+.theme-btn:hover{background:rgba(255,255,255,.08)}
+
+/* Content */
+main{padding:64px min(6vw,72px);max-width:960px}
+section{margin-bottom:72px;scroll-margin-top:32px}
+section h2{font-size:1.6rem;margin-bottom:20px}
+.intro p{font-size:1.15rem;max-width:62ch}
+.cta{
+  display:inline-block;margin-top:24px;padding:12px 24px;border-radius:8px;
+  background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;
+}
+.cta:hover{filter:brightness(1.08)}
+
+.timeline{border-left:2px solid var(--line);padding-left:24px}
+.timeline .item{margin-bottom:20px}
+.timeline .when{color:var(--muted);font-size:.9rem}
+
+.skills{display:grid;gap:14px;max-width:520px}
+.skill-row{display:flex;justify-content:space-between;margin-bottom:4px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--accent);border-radius:4px;transition:width .9s ease}
+
+.projects{display:grid;gap:16px}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
+.project h3{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tags span{font-size:.85rem;padding:2px 12px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+
+footer{color:var(--muted);font-size:.9rem;padding-top:24px;border-top:1px solid var(--line)}
+
+/* Contact page */
+.contact-wrap{max-width:640px;margin:0 auto;padding:64px 24px}
+.contact-wrap .back{display:inline-block;margin-bottom:24px;text-decoration:none}
+.contact-wrap h1{font-size:2rem;margin-bottom:8px}
+.contact-wrap .sub{color:var(--muted);margin-bottom:32px}
+form{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:32px;display:grid;gap:20px}
+.field label{display:block;font-weight:500;margin-bottom:6px}
+.field input,.field textarea{
+  width:100%;padding:12px 14px;font:inherit;color:var(--ink);
+  background:var(--bg);border:1.5px solid var(--line);border-radius:8px;
+}
+.field textarea{min-height:140px;resize:vertical}
+.field.invalid input,.field.invalid textarea{border-color:var(--error)}
+.error-msg{display:none;color:var(--error);font-size:.9rem;margin-top:4px}
+.field.invalid .error-msg{display:block}
+form button{
+  padding:13px 24px;border:0;border-radius:8px;cursor:pointer;
+  background:var(--accent);color:var(--accent-ink);font:600 1rem "IBM Plex Sans Thai",sans-serif;
+}
+form button:hover{filter:brightness(1.08)}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;padding:32px 24px}
+  .nav{flex-direction:row;flex-wrap:wrap}
+  .theme-btn{margin-top:0;align-self:flex-start}
+  main{padding:40px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.bar span{transition:none}
+}
+
+/* Contact section (อยู่ในหน้าเดียวกัน) */
+#contact .sub{color:var(--muted);margin-bottom:24px}
+#contact form{max-width:640px}

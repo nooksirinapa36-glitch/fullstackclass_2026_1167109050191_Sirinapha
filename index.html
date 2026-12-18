@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ประวัติส่วนตัว | ศิรินภา</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="avatar" aria-hidden="true">ศ</div>
+      <div>
+        <h1>ศิรินภา ทานอก</h1>
+        <p class="role">Sirinapha Thanok<br>นักศึกษาวิทยาการคอมพิวเตอร์</p>
+      </div>
+      <nav class="nav" aria-label="เมนูหลัก">
+        <a href="#about" class="active">เกี่ยวกับฉัน</a>
+        <a href="#education">การศึกษา</a>
+        <a href="#skills">ทักษะ</a>
+        <a href="#projects">ผลงาน</a>
+        <a href="#contact">ติดต่อฉัน</a>
+      </nav>
+      <button class="theme-btn" id="themeBtn" type="button">เปลี่ยนเป็นโหมดมืด</button>
+    </aside>
+
+    <main>
+      <section id="about" class="intro">
+        <h2 id="greeting">สวัสดีค่ะ</h2>
+        <p>นักศึกษาที่สนใจการพัฒนาเว็บไซต์ และปัญญาประดิษฐ์ (AI)</p>
+        <a class="cta" href="#contact">ส่งข้อความถึงฉัน</a>
+      </section>
+
+      <section id="education">
+        <h2>การศึกษา</h2>
+        <div class="timeline">
+          <div class="item">
+            <h3>คณะวิทยาศาสตร์และเทคโนโลยี สาขาวิทยาการคอมพิวเตอร์</h3>
+            <p>มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี</p>
+            <p class="when">2566 – ปัจจุบัน</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2>ทักษะ</h2>
+        <div class="skills">
+          <div><div class="skill-row"><span>Python</span><span>55%</span></div><div class="bar"><span data-level="75"></span></div></div>
+          <div><div class="skill-row"><span>HTML / CSS</span><span>60%</span></div><div class="bar"><span data-level="80"></span></div></div>
+          <div><div class="skill-row"><span>Java</span><span>65%</span></div><div class="bar"><span data-level="65"></span></div></div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>ผลงาน</h2>
+        <div class="projects">
+          <article class="project">
+            <h3>ระบบจัดการร้านชานมไข่มุก</h3>
+            <p>เว็บแอปสำหรับจัดการเมนู ออเดอร์ และข้อมูลของร้านชานมไข่มุก</p>
+            <div class="tags"><span>เว็บแอป</span><span>ฐานข้อมูล</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>ติดต่อฉัน</h2>
+        <p class="sub">กรอกข้อมูลให้ครบทุกช่อง แล้วกดส่งข้อความ</p>
+        <form id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">ชื่อ-นามสกุล</label>
+            <input type="text" id="name" name="name" autocomplete="name">
+            <p class="error-msg">กรุณากรอกชื่อ-นามสกุล</p>
+          </div>
+          <div class="field">
+            <label for="email">อีเมล</label>
+            <input type="email" id="email" name="email" autocomplete="email">
+            <p class="error-msg">กรุณากรอกอีเมลให้ถูกต้อง เช่น name@example.com</p>
+          </div>
+          <div class="field">
+            <label for="phone">เบอร์โทรศัพท์</label>
+            <input type="tel" id="phone" name="phone" inputmode="numeric" maxlength="10" autocomplete="tel">
+            <p class="error-msg">กรุณากรอกเบอร์โทรศัพท์ 10 หลัก</p>
+          </div>
+          <div class="field">
+            <label for="subject">หัวข้อ</label>
+            <input type="text" id="subject" name="subject">
+            <p class="error-msg">กรุณากรอกหัวข้อ</p>
+          </div>
+          <div class="field">
+            <label for="message">ข้อความ</label>
+            <textarea id="message" name="message"></textarea>
+            <p class="error-msg">กรุณากรอกข้อความ</p>
+          </div>
+          <button type="submit">ส่งข้อความ</button>
+        </form>
+      </section>
+
+      <footer>© <span id="year"></span> ศิรินภา</footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
