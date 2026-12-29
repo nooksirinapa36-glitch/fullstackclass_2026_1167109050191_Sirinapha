@@ -1,0 +1,135 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  padding: 2.5rem 1rem;
+  background: linear-gradient(160deg, #e8f7f9 0%, #d4eff4 55%, #eef9fb 100%);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #153e4a;
+}
+
+.calc-card {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 1.75rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #b7e2ea;
+  box-shadow: 0 12px 30px rgba(24, 114, 133, 0.12);
+}
+
+.calc-title {
+  margin: 0 0 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0e5a6d;
+  letter-spacing: 0.01em;
+}
+
+.calc-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.calc-input {
+  height: 42px;
+  padding: 0 0.75rem;
+  border: 1.5px solid #9fd4df;
+  border-radius: 12px;
+  background: #f5fcfd;
+  color: #123c47;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+
+  &--num {
+    flex: 1 1 95px;
+    min-width: 85px;
+  }
+
+  &--op {
+    width: 68px;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  &:focus {
+    border-color: #2c9ab0;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(44, 154, 176, 0.18);
+  }
+}
+
+.calc-btn {
+  height: 42px;
+  padding: 0 1.1rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #38a3b8 0%, #238398 100%);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(35, 131, 152, 0.24);
+  transition: transform 0.15s, filter 0.2s;
+
+  &:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.calc-error {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #be123c;
+  font-size: 0.9rem;
+}
+
+.history-box {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #cde9ef;
+
+  h3 {
+    margin: 0 0 0.65rem;
+    font-size: 1.05rem;
+    color: #135d70;
+  }
+
+  p {
+    margin: 0;
+    padding: 0.7rem 0.85rem;
+    border-radius: 12px;
+    background: #eef8fa;
+    color: #4f7d8a;
+    font-size: 0.92rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  li {
+    padding: 0.6rem 0.85rem;
+    border-radius: 12px;
+    background: #e3f4f7;
+    border-left: 4px solid #359eb3;
+    color: #114350;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+}

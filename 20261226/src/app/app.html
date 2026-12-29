@@ -1,0 +1,36 @@
+<div class="calc-card">
+  <h2 class="calc-title">เครื่องคิดเลข</h2>
+
+  <form class="calc-form" (ngSubmit)="calculate()">
+    <input
+      type="text"
+      name="num1"
+      placeholder="ตัวแปรที่ 1"
+      [(ngModel)]="num1"
+      class="calc-input calc-input--num"
+    />
+    <input
+      type="text"
+      name="operator"
+      placeholder="+, -, *, /"
+      [(ngModel)]="operator"
+      class="calc-input calc-input--op"
+    />
+    <input
+      type="text"
+      name="num2"
+      placeholder="ตัวแปรที่ 2"
+      [(ngModel)]="num2"
+      class="calc-input calc-input--num"
+    />
+    <button type="submit" class="calc-btn">คำนวณ</button>
+  </form>
+
+  @if (error) {
+    <p class="calc-error">{{ error }}</p>
+  }
+
+  <div class="history-box">
+    <app-history-list [items]="history"></app-history-list>
+  </div>
+</div>
